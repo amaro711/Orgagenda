@@ -1,0 +1,1222 @@
+<!DOCTYPE html>
+
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mi Emprendimiento</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --cream:#faf7f2;--warm:#f0ebe0;--clay:#c9a87c;--clay-dark:#a8855a;
+  --ink:#1e1a16;--ink-soft:#4a4035;--ink-muted:#8a7a6a;
+  --sage:#7a9e7e;--sage-light:#d4e8d6;--rose:#d98c8c;--rose-light:#f5e0e0;
+  --sky:#7a9eb5;--sky-light:#d4e5f0;--gold:#e8c84a;--gold-light:#fef9d7;
+  --shadow:0 2px 16px rgba(30,26,22,.08);--shadow-lg:0 8px 40px rgba(30,26,22,.14);
+  --radius:16px;--radius-sm:10px;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'DM Sans',sans-serif;background:var(--cream);color:var(--ink);min-height:100vh;}
+
+/* LOGIN */
+#loginScreen{min-height:100vh;display:flex;align-items:center;justify-content:center;background:var(--ink);background-image:radial-gradient(ellipse at 20% 50%,rgba(201,168,124,.15) 0%,transparent 60%),radial-gradient(ellipse at 80% 20%,rgba(122,158,126,.1) 0%,transparent 50%);}
+.login-box{background:#fff;border-radius:24px;padding:48px 40px;width:100%;max-width:420px;box-shadow:var(--shadow-lg);}
+.login-logo{font-family:'Playfair Display',serif;font-size:1.8rem;text-align:center;margin-bottom:6px;color:var(--ink);}
+.login-logo span{color:var(--clay);}
+.login-sub{text-align:center;color:var(--ink-muted);font-size:.85rem;margin-bottom:32px;}
+.login-tabs{display:flex;background:var(--warm);border-radius:var(--radius-sm);padding:4px;margin-bottom:24px;gap:4px;}
+.ltab{flex:1;padding:9px;border:none;background:none;border-radius:8px;cursor:pointer;font-family:'DM Sans',sans-serif;font-size:.85rem;font-weight:500;color:var(--ink-muted);transition:all .2s;}
+.ltab.active{background:#fff;color:var(--clay-dark);box-shadow:0 1px 4px rgba(0,0,0,.08);}
+.login-form{display:flex;flex-direction:column;gap:14px;}
+.login-err{background:var(--rose-light);color:#8b3a3a;padding:10px 14px;border-radius:var(--radius-sm);font-size:.84rem;display:none;}
+.login-ok{background:var(--sage-light);color:#3d6b40;padding:10px 14px;border-radius:var(--radius-sm);font-size:.84rem;display:none;}
+
+/* HEADER */
+header{background:var(--ink);padding:0 24px;display:flex;align-items:center;justify-content:space-between;height:64px;position:sticky;top:0;z-index:100;}
+header h1{font-family:'Playfair Display',serif;font-size:1.3rem;color:var(--cream);letter-spacing:.02em;}
+header h1 span{color:var(--clay);}
+.header-right{display:flex;align-items:center;gap:18px;}
+.hstat{text-align:right;color:var(--cream);}
+.hstat small{font-size:.62rem;color:var(--ink-muted);text-transform:uppercase;letter-spacing:.08em;display:block;}
+.hstat strong{font-size:.93rem;font-weight:600;}
+.user-badge{display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.08);border-radius:20px;padding:6px 14px;}
+.user-badge span{font-size:.82rem;color:var(--cream);}
+.btn-logout{background:none;border:1px solid rgba(255,255,255,.2);color:var(--cream);border-radius:8px;padding:5px 10px;cursor:pointer;font-size:.75rem;transition:all .2s;}
+.btn-logout:hover{background:rgba(255,255,255,.1);}
+
+/* NAV */
+nav{display:flex;background:var(--warm);border-bottom:1px solid #e0d8cc;padding:0 20px;gap:2px;overflow-x:auto;}
+.tab{padding:13px 15px;border:none;background:none;cursor:pointer;font-family:'DM Sans',sans-serif;font-size:.82rem;font-weight:500;color:var(--ink-muted);border-bottom:2px solid transparent;transition:all .2s;white-space:nowrap;}
+.tab.active{color:var(--clay-dark);border-bottom-color:var(--clay);}
+.tab:hover:not(.active){color:var(--ink-soft);}
+
+/* MAIN */
+main{padding:24px;max-width:960px;margin:0 auto;}
+.section{display:none;}
+.section.active{display:block;animation:fadeIn .3s ease;}
+@keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+
+/* CARDS */
+.card{background:#fff;border-radius:var(--radius);box-shadow:var(--shadow);padding:24px;margin-bottom:20px;}
+.card-title{font-family:'Playfair Display',serif;font-size:1.05rem;color:var(--ink);margin-bottom:18px;padding-bottom:12px;border-bottom:1px solid var(--warm);}
+
+/* SUMMARY */
+.summary-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin-bottom:24px;}
+.sum-card{background:#fff;border-radius:var(--radius-sm);padding:16px 18px;box-shadow:var(--shadow);border-left:4px solid var(--clay);}
+.sum-card.green{border-left-color:var(--sage);}
+.sum-card.red{border-left-color:var(--rose);}
+.sum-card.blue{border-left-color:var(--sky);}
+.sum-card.gold{border-left-color:var(--gold);}
+.sum-card small{font-size:.67rem;text-transform:uppercase;letter-spacing:.08em;color:var(--ink-muted);display:block;margin-bottom:5px;}
+.sum-card strong{font-size:1.2rem;font-weight:700;color:var(--ink);}
+
+/* FORM */
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+.form-grid.three{grid-template-columns:1fr 1fr 1fr;}
+.form-grid.four{grid-template-columns:1fr 1fr 1fr 1fr;}
+.form-full{grid-column:1/-1;}
+label{display:block;font-size:.74rem;font-weight:600;color:var(--ink-soft);margin-bottom:5px;letter-spacing:.04em;text-transform:uppercase;}
+input,select,textarea{width:100%;padding:10px 14px;border:1.5px solid #e0d8cc;border-radius:var(--radius-sm);font-family:'DM Sans',sans-serif;font-size:.9rem;color:var(--ink);background:var(--cream);transition:border-color .2s,box-shadow .2s;outline:none;}
+input:focus,select:focus,textarea:focus{border-color:var(--clay);box-shadow:0 0 0 3px rgba(201,168,124,.15);}
+textarea{resize:vertical;min-height:68px;}
+
+/* BUTTONS */
+.btn{padding:10px 20px;border:none;border-radius:var(--radius-sm);font-family:'DM Sans',sans-serif;font-size:.87rem;font-weight:600;cursor:pointer;transition:all .2s;letter-spacing:.02em;}
+.btn-primary{background:var(--clay);color:#fff;}
+.btn-primary:hover{background:var(--clay-dark);transform:translateY(-1px);box-shadow:0 4px 12px rgba(168,133,90,.35);}
+.btn-success{background:var(--sage);color:#fff;}
+.btn-success:hover{background:#5e8562;transform:translateY(-1px);}
+.btn-danger{background:none;border:1.5px solid #e0d0d0;color:var(--rose);padding:6px 11px;font-size:.78rem;}
+.btn-danger:hover{background:var(--rose-light);}
+.btn-export{background:var(--ink);color:var(--cream);}
+.btn-export:hover{background:var(--ink-soft);}
+.btn-scan{background:var(--sky);color:#fff;}
+.btn-scan:hover{background:#5a7e95;}
+.btn-row{display:flex;gap:10px;margin-top:18px;align-items:center;flex-wrap:wrap;}
+
+/* TABLE */
+.table-wrap{overflow-x:auto;border-radius:var(--radius-sm);}
+table{width:100%;border-collapse:collapse;font-size:.84rem;}
+thead tr{background:var(--warm);}
+thead th{padding:10px 14px;text-align:left;font-size:.69rem;text-transform:uppercase;letter-spacing:.08em;color:var(--ink-muted);font-weight:600;white-space:nowrap;}
+tbody tr{border-bottom:1px solid #f0ebe0;transition:background .15s;}
+tbody tr:hover{background:var(--cream);}
+tbody td{padding:10px 14px;color:var(--ink-soft);vertical-align:middle;}
+tbody td:first-child{color:var(--ink);font-weight:500;}
+
+/* BADGES */
+.badge{display:inline-block;padding:3px 9px;border-radius:20px;font-size:.69rem;font-weight:600;letter-spacing:.04em;}
+.badge-green{background:var(--sage-light);color:#3d6b40;}
+.badge-yellow{background:#fef3cd;color:#7a5c00;}
+.badge-red{background:var(--rose-light);color:#8b3a3a;}
+.badge-blue{background:var(--sky-light);color:#2b5c78;}
+.badge-gold{background:var(--gold-light);color:#5a4500;}
+.badge-gray{background:#e8e4de;color:#5a5248;}
+
+/* AGENDA */
+.agenda-item{display:flex;align-items:flex-start;gap:16px;padding:14px 0;border-bottom:1px solid var(--warm);}
+.agenda-item:last-child{border-bottom:none;}
+.agenda-date{min-width:52px;text-align:center;background:var(--warm);border-radius:var(--radius-sm);padding:8px 6px;}
+.agenda-date .day{font-family:'Playfair Display',serif;font-size:1.4rem;line-height:1;color:var(--clay-dark);}
+.agenda-date .mon{font-size:.62rem;text-transform:uppercase;letter-spacing:.08em;color:var(--ink-muted);}
+.agenda-info{flex:1;}
+.agenda-info h4{font-size:.9rem;font-weight:600;color:var(--ink);margin-bottom:3px;}
+.agenda-info p{font-size:.79rem;color:var(--ink-muted);margin-top:2px;}
+.agenda-actions{display:flex;flex-direction:column;gap:4px;align-items:flex-end;}
+
+/* STOCK */
+.stock-low{color:#b07000;font-weight:700;}
+.stock-ok{color:var(--sage);font-weight:600;}
+.stock-zero{color:#b00;font-weight:700;}
+
+.scanner-box{background:var(--ink);border-radius:var(--radius);padding:24px;color:var(--cream);margin-bottom:20px;}
+.scanner-box h3{font-family:'Playfair Display',serif;font-size:1rem;color:var(--clay);margin-bottom:6px;}
+.scanner-box p{font-size:.82rem;color:var(--ink-muted);margin-bottom:16px;}
+.scanner-input-row{display:flex;gap:10px;align-items:center;}
+.scanner-input-row input{flex:1;background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.15);color:var(--cream);}
+.scanner-input-row input::placeholder{color:rgba(255,255,255,.3);}
+.scanner-input-row input:focus{border-color:var(--clay);background:rgba(255,255,255,.12);}
+.scanner-result{margin-top:14px;padding:12px 16px;border-radius:var(--radius-sm);font-size:.85rem;display:none;}
+.scanner-result.found{background:rgba(122,158,126,.2);border:1px solid rgba(122,158,126,.4);}
+.scanner-result.notfound{background:rgba(217,140,140,.2);border:1px solid rgba(217,140,140,.4);}
+
+/* SEGMENTACIÓN */
+.seg-divider{font-size:.79rem;font-weight:700;color:var(--sky);text-transform:uppercase;letter-spacing:.08em;margin:22px 0 12px;padding-top:18px;border-top:1px solid var(--warm);}
+.info-tip{background:var(--warm);border-radius:var(--radius-sm);padding:12px 16px;font-size:.82rem;color:var(--ink-soft);margin-bottom:18px;}
+.top-clientes .top-cliente-item{display:flex;align-items:center;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--warm);}
+.top-clientes .top-cliente-item:last-child{border:none;}
+
+/* MSG */
+.msg{padding:10px 16px;border-radius:var(--radius-sm);font-size:.84rem;font-weight:500;display:none;margin-bottom:12px;}
+.msg.ok{background:var(--sage-light);color:#3d6b40;display:block;}
+.msg.err{background:var(--rose-light);color:#8b3a3a;display:block;}
+
+/* EMPTY */
+.empty{text-align:center;padding:36px 20px;color:var(--ink-muted);}
+.empty .icon{font-size:2.2rem;margin-bottom:10px;}
+.empty p{font-size:.87rem;}
+
+/* MODAL */
+.modal-bg{display:none;position:fixed;inset:0;background:rgba(30,26,22,.5);z-index:200;align-items:center;justify-content:center;backdrop-filter:blur(2px);}
+.modal-bg.open{display:flex;}
+.modal{background:#fff;border-radius:var(--radius);padding:32px;max-width:480px;width:90%;box-shadow:var(--shadow-lg);max-height:90vh;overflow-y:auto;}
+.modal h3{font-family:'Playfair Display',serif;font-size:1.1rem;margin-bottom:18px;}
+.modal-close{float:right;background:none;border:none;font-size:1.2rem;cursor:pointer;color:var(--ink-muted);}
+
+/* RESPONSIVE */
+@media(max-width:640px){
+.form-grid,.form-grid.three,.form-grid.four{grid-template-columns:1fr;}
+.header-right .hstat{display:none;}
+main{padding:14px;}
+.summary-grid{grid-template-columns:1fr 1fr;}
+header h1{font-size:1rem;}
+.login-box{padding:32px 24px;}
+}
+</style>
+
+</head>
+<body>
+
+<!-- ══ LOGIN ══ -->
+
+<div id="loginScreen">
+  <div class="login-box">
+    <div class="login-logo">Mi <span>Emprendimiento</span></div>
+    <div class="login-sub">Gestiona ventas, entregas y stock</div>
+    <div class="login-tabs">
+      <button class="ltab active" onclick="switchLoginTab('login',this)">Iniciar sesión</button>
+      <button class="ltab" onclick="switchLoginTab('register',this)">Registrarse</button>
+    </div>
+    <div id="loginErr" class="login-err"></div>
+    <div id="loginOk" class="login-ok"></div>
+    <div id="formLogin" class="login-form">
+      <div><label>Correo electrónico</label><input type="email" id="lEmail" placeholder="tu@correo.com" onkeydown="if(event.key==='Enter')doLogin()"></div>
+      <div><label>Contraseña</label><input type="password" id="lPass" placeholder="••••••••" onkeydown="if(event.key==='Enter')doLogin()"></div>
+      <button class="btn btn-primary" style="width:100%;padding:13px" onclick="doLogin()">Entrar →</button>
+    </div>
+    <div id="formRegister" class="login-form" style="display:none">
+      <div><label>Tu nombre</label><input type="text" id="rNombre" placeholder="¿Cómo te llamas?"></div>
+      <div><label>Correo electrónico</label><input type="email" id="rEmail" placeholder="tu@correo.com"></div>
+      <div><label>Contraseña</label><input type="password" id="rPass" placeholder="Mínimo 6 caracteres"></div>
+      <div><label>Confirmar contraseña</label><input type="password" id="rPass2" placeholder="Repite la contraseña"></div>
+      <button class="btn btn-success" style="width:100%;padding:13px" onclick="doRegister()">Crear cuenta →</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══ APP ══ -->
+
+<div id="appScreen" style="display:none">
+<header>
+  <h1>Mi <span>Emprendimiento</span></h1>
+  <div class="header-right">
+    <div class="hstat"><small>Ventas este mes</small><strong id="hVentas">$0</strong></div>
+    <div class="hstat"><small>Pedidos pendientes</small><strong id="hPedidos">0</strong></div>
+    <div class="user-badge">
+      <span id="headerUser">—</span>
+      <button class="btn-logout" onclick="doLogout()">Salir</button>
+    </div>
+  </div>
+</header>
+
+<nav>
+  <button class="tab active" onclick="showTab('resumen',this)">📊 Resumen</button>
+  <button class="tab" onclick="showTab('ventas',this)">💰 Ventas</button>
+  <button class="tab" onclick="showTab('agenda',this)">📦 Pedidos</button>
+  <button class="tab" onclick="showTab('gastos',this)">🧾 Gastos</button>
+  <button class="tab" onclick="showTab('stock',this)">📋 Stock</button>
+  <button class="tab" onclick="showTab('clientes',this)">👥 Clientes</button>
+</nav>
+
+<main>
+
+<!-- ── RESUMEN ── -->
+
+<div id="sec-resumen" class="section active">
+  <div class="summary-grid">
+    <div class="sum-card green"><small>Ingresos totales</small><strong id="rIngresos">$0</strong></div>
+    <div class="sum-card red"><small>Gastos totales</small><strong id="rGastos">$0</strong></div>
+    <div class="sum-card"><small>Ganancia neta</small><strong id="rGanancia">$0</strong></div>
+    <div class="sum-card blue"><small>Ventas</small><strong id="rCantVentas">0</strong></div>
+    <div class="sum-card gold"><small>Pedidos pendientes</small><strong id="rPedPend">0</strong></div>
+    <div class="sum-card"><small>Productos en stock</small><strong id="rStock">0</strong></div>
+  </div>
+  <div class="card"><div class="card-title">Últimas ventas</div><div id="resumenVentas"></div></div>
+  <div class="card"><div class="card-title">Próximos pedidos</div><div id="resumenPedidos"></div></div>
+  <div style="margin-top:8px"><button class="btn btn-export" onclick="exportarTodo()">⬇ Exportar resumen CSV</button></div>
+</div>
+
+<!-- ── VENTAS ── -->
+
+<div id="sec-ventas" class="section">
+  <div class="card">
+    <div class="card-title">Registrar nueva venta</div>
+    <div id="msgVenta" class="msg"></div>
+    <div class="form-grid">
+      <div><label>Cliente</label><input type="text" id="vCliente" placeholder="Nombre del cliente"></div>
+      <div><label>Producto / Servicio</label><input type="text" id="vProducto" placeholder="¿Qué vendiste?"></div>
+      <div><label>Monto ($)</label><input type="number" id="vMonto" placeholder="0" min="0" step="0.01"></div>
+      <div><label>Fecha</label><input type="date" id="vFecha"></div>
+      <div><label>Estado del pago</label>
+        <select id="vEstado">
+          <option value="pagado">✅ Pagado</option>
+          <option value="pendiente">⏳ Pendiente</option>
+          <option value="parcial">💛 Pago parcial</option>
+        </select>
+      </div>
+      <div><label>Método de pago</label>
+        <select id="vMetodo">
+          <option value="efectivo">Efectivo</option>
+          <option value="transferencia">Transferencia</option>
+          <option value="tarjeta">Tarjeta</option>
+          <option value="otro">Otro</option>
+        </select>
+      </div>
+      <div class="form-full"><label>Notas</label><textarea id="vNotas" placeholder="Detalles adicionales..."></textarea></div>
+    </div>
+    <div class="btn-row"><button class="btn btn-primary" onclick="guardarVenta()">＋ Guardar venta</button></div>
+  </div>
+  <div class="card">
+    <div class="card-title">Historial de ventas</div>
+    <div class="btn-row" style="margin-top:0;margin-bottom:14px"><button class="btn btn-export" onclick="exportarVentas()">⬇ Exportar CSV</button></div>
+    <div class="table-wrap">
+      <table><thead><tr><th>Fecha</th><th>Cliente</th><th>Producto</th><th>Monto</th><th>Estado</th><th>Método</th><th></th></tr></thead>
+      <tbody id="tablaVentas"></tbody></table>
+    </div>
+    <div id="emptyVentas" class="empty" style="display:none"><div class="icon">💰</div><p>Sin ventas aún.</p></div>
+  </div>
+</div>
+
+<!-- ── PEDIDOS ── -->
+
+<div id="sec-agenda" class="section">
+  <div class="card">
+    <div class="card-title">Agendar pedido</div>
+    <div id="msgPedido" class="msg"></div>
+
+
+<div class="info-tip">💡 <strong>Datos de segmentación:</strong> Completar la información del cliente te permite identificar quiénes más te compran, por qué canal llegan y cómo priorizar tu inversión en marketing.</div>
+
+<div class="form-grid">
+  <div><label>Cliente</label><input type="text" id="eCliente" placeholder="Nombre completo"></div>
+  <div><label>Producto / Pedido</label><input type="text" id="eProducto" placeholder="¿Qué se entrega?"></div>
+  <div><label>Fecha del pedido</label><input type="date" id="eFecha"></div>
+  <div><label>Hora (opcional)</label><input type="time" id="eHora"></div>
+  <div class="form-full"><label>Dirección / Lugar del pedido</label><input type="text" id="eDireccion" placeholder="Calle, número, comuna..."></div>
+  <div class="form-full"><label>Notas del pedido</label><textarea id="eNotas" placeholder="Instrucciones, colores, tamaños, empaque..."></textarea></div>
+</div>
+
+<div class="seg-divider">👥 Datos del cliente para segmentación</div>
+<div class="form-grid four">
+  <div><label>Teléfono</label><input type="tel" id="eTelefono" placeholder="+56 9 XXXX XXXX"></div>
+  <div><label>Correo electrónico</label><input type="email" id="eEmail" placeholder="cliente@email.com"></div>
+  <div><label>Sexo</label>
+    <select id="eSexo">
+      <option value="">— Seleccionar —</option>
+      <option value="femenino">Femenino</option>
+      <option value="masculino">Masculino</option>
+      <option value="no_binario">No binario</option>
+      <option value="prefiero_no_decir">Prefiero no decir</option>
+    </select>
+  </div>
+  <div><label>Rango de edad</label>
+    <select id="eEdad">
+      <option value="">— Seleccionar —</option>
+      <option value="menor_18">Menor de 18</option>
+      <option value="18_25">18 – 25</option>
+      <option value="26_35">26 – 35</option>
+      <option value="36_45">36 – 45</option>
+      <option value="46_55">46 – 55</option>
+      <option value="mayor_55">Mayor de 55</option>
+    </select>
+  </div>
+  <div><label>Ciudad / Comuna</label><input type="text" id="eCiudad" placeholder="Santiago, Valparaíso..."></div>
+  <div><label>¿Cómo llegó a ti?</label>
+    <select id="eCanal">
+      <option value="">— Seleccionar —</option>
+      <option value="instagram">Instagram</option>
+      <option value="facebook">Facebook</option>
+      <option value="tiktok">TikTok</option>
+      <option value="whatsapp">WhatsApp</option>
+      <option value="referido">Referido</option>
+      <option value="tienda_fisica">Tienda física</option>
+      <option value="feria">Feria / Evento</option>
+      <option value="otro">Otro</option>
+    </select>
+  </div>
+  <div><label>Frecuencia de compra</label>
+    <select id="eFrecuencia">
+      <option value="primera_vez">Primera vez</option>
+      <option value="ocasional">Ocasional</option>
+      <option value="frecuente">Frecuente</option>
+      <option value="muy_frecuente">Muy frecuente</option>
+    </select>
+  </div>
+  <div><label>Monto de esta compra ($)</label><input type="number" id="eMontoAsoc" placeholder="0" min="0"></div>
+</div>
+
+<div class="btn-row"><button class="btn btn-success" onclick="guardarEntrega()">＋ Agendar pedido</button></div>
+
+
+  </div>
+
+  <div class="card">
+    <div class="card-title">Agenda de pedidos</div>
+    <div class="btn-row" style="margin-top:0;margin-bottom:14px"><button class="btn btn-export" onclick="exportarEntregas()">⬇ Exportar CSV</button></div>
+    <div id="listaEntregas"><div class="empty"><div class="icon">📦</div><p>No hay pedidos agendados.</p></div></div>
+  </div>
+</div>
+
+<!-- ── GASTOS ── -->
+
+<div id="sec-gastos" class="section">
+  <div class="card">
+    <div class="card-title">Registrar gasto</div>
+    <div id="msgGasto" class="msg"></div>
+    <div class="form-grid">
+      <div><label>Descripción</label><input type="text" id="gDesc" placeholder="¿En qué gastaste?"></div>
+      <div><label>Categoría</label>
+        <select id="gCategoria">
+          <option value="materia_prima">Materia prima</option>
+          <option value="embalaje">Embalaje / Packaging</option>
+          <option value="transporte">Transporte</option>
+          <option value="publicidad">Publicidad</option>
+          <option value="herramientas">Herramientas</option>
+          <option value="servicios">Servicios (luz, internet)</option>
+          <option value="otro">Otro</option>
+        </select>
+      </div>
+      <div><label>Monto ($)</label><input type="number" id="gMonto" placeholder="0" min="0" step="0.01"></div>
+      <div><label>Fecha</label><input type="date" id="gFecha"></div>
+      <div class="form-full"><label>Notas</label><textarea id="gNotas" placeholder="Más detalles..."></textarea></div>
+    </div>
+    <div class="btn-row"><button class="btn btn-primary" onclick="guardarGasto()">＋ Guardar gasto</button></div>
+  </div>
+  <div class="card">
+    <div class="card-title">Historial de gastos</div>
+    <div class="btn-row" style="margin-top:0;margin-bottom:14px"><button class="btn btn-export" onclick="exportarGastos()">⬇ Exportar CSV</button></div>
+    <div class="table-wrap">
+      <table><thead><tr><th>Fecha</th><th>Descripción</th><th>Categoría</th><th>Monto</th><th></th></tr></thead>
+      <tbody id="tablaGastos"></tbody></table>
+    </div>
+    <div id="emptyGastos" class="empty" style="display:none"><div class="icon">🧾</div><p>Sin gastos registrados.</p></div>
+  </div>
+</div>
+
+<!-- ── STOCK ── -->
+
+<div id="sec-stock" class="section">
+
+  <div class="scanner-box">
+    <h3>📷 Lector de código de barras</h3>
+    <p>Conecta tu lector de código de barras USB o escanea con la cámara del teléfono. Cada vez que escaneas un código, se suma automáticamente 1 unidad al producto correspondiente.</p>
+    <div class="scanner-input-row">
+      <input type="text" id="scanInput" placeholder="Haz clic aquí y escanea el código, o escríbelo y presiona Enter..." onkeydown="if(event.key==='Enter')procesarScan()">
+      <button class="btn btn-scan" onclick="procesarScan()">Registrar</button>
+    </div>
+    <div style="margin-top:10px;font-size:.78rem;color:rgba(255,255,255,.35)">💡 Si tienes lector USB: simplemente haz clic en el campo y escanea. El código se ingresa solo.</div>
+    <div id="scanResult" class="scanner-result"></div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Agregar producto al inventario</div>
+    <div id="msgStock" class="msg"></div>
+    <div class="form-grid">
+      <div><label>Nombre del producto</label><input type="text" id="sNombre" placeholder="Ej: Vela de soya 200g"></div>
+      <div><label>Código de barras / SKU</label><input type="text" id="sCodigo" placeholder="Ej: 7891234560123"></div>
+      <div><label>Categoría</label><input type="text" id="sCategoria" placeholder="Ej: Velas, Joyería, Ropa..."></div>
+      <div><label>Precio de venta ($)</label><input type="number" id="sPrecioVenta" placeholder="0" min="0"></div>
+      <div><label>Costo de producción ($)</label><input type="number" id="sCosto" placeholder="0" min="0"></div>
+      <div><label>Stock inicial (unidades)</label><input type="number" id="sStock" placeholder="0" min="0"></div>
+      <div><label>Alerta de stock mínimo</label><input type="number" id="sStockMin" placeholder="5" min="0"></div>
+      <div><label>Unidad de medida</label>
+        <select id="sUnidad">
+          <option value="unidad">Unidad</option>
+          <option value="kg">Kilogramo (kg)</option>
+          <option value="gramo">Gramo (g)</option>
+          <option value="litro">Litro</option>
+          <option value="metro">Metro</option>
+          <option value="par">Par</option>
+          <option value="caja">Caja</option>
+          <option value="docena">Docena</option>
+        </select>
+      </div>
+      <div class="form-full"><label>Descripción / Variantes / Notas</label><textarea id="sDesc" placeholder="Colores, tamaños, materiales, instrucciones de almacenamiento..."></textarea></div>
+    </div>
+    <div class="btn-row"><button class="btn btn-primary" onclick="guardarProducto()">＋ Agregar producto</button></div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Inventario actual</div>
+    <div class="btn-row" style="margin-top:0;margin-bottom:14px"><button class="btn btn-export" onclick="exportarStock()">⬇ Exportar CSV</button></div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Producto</th><th>Código</th><th>Categoría</th><th>Stock</th><th>Mín.</th><th>P. Venta</th><th>Costo</th><th>Margen</th><th>Estado</th><th></th></tr></thead>
+        <tbody id="tablaStock"></tbody>
+      </table>
+    </div>
+    <div id="emptyStock" class="empty" style="display:none"><div class="icon">📋</div><p>Sin productos en el inventario todavía.</p></div>
+  </div>
+</div>
+
+<!-- ── CLIENTES ── -->
+
+<div id="sec-clientes" class="section">
+  <div class="card"><div class="card-title">Análisis de clientes y segmentación</div><div id="segStats"></div></div>
+  <div class="card">
+    <div class="card-title">Base de clientes</div>
+    <div class="btn-row" style="margin-top:0;margin-bottom:14px"><button class="btn btn-export" onclick="exportarClientes()">⬇ Exportar CSV</button></div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Cliente</th><th>Teléfono</th><th>Email</th><th>Ciudad</th><th>Sexo</th><th>Edad</th><th>Canal</th><th>Frecuencia</th><th>Total compras</th></tr></thead>
+        <tbody id="tablaClientes"></tbody>
+      </table>
+    </div>
+    <div id="emptyClientes" class="empty" style="display:none"><div class="icon">👥</div><p>Sin clientes aún.<br>Agrega pedidos o ventas para verlos aquí.</p></div>
+  </div>
+</div>
+
+</main>
+</div>
+
+<!-- MODAL AJUSTE STOCK -->
+
+<div class="modal-bg" id="modalStock">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <h3>Ajustar stock: <span id="modalProdNombre" style="color:var(--clay-dark)"></span></h3>
+    <div style="margin-bottom:16px"><label>Stock actual</label><input type="number" id="modalStockActual" readonly style="background:#eee;color:var(--ink-soft)"></div>
+    <div style="margin-bottom:16px"><label>Operación</label>
+      <select id="modalOp">
+        <option value="sumar">➕ Sumar unidades (entrada)</option>
+        <option value="restar">➖ Restar unidades (salida / venta)</option>
+        <option value="set">🔄 Establecer valor exacto</option>
+      </select>
+    </div>
+    <div style="margin-bottom:20px"><label>Cantidad</label><input type="number" id="modalCantidad" placeholder="0" min="0"></div>
+    <div class="btn-row">
+      <button class="btn btn-primary" onclick="aplicarAjusteStock()">Aplicar cambio</button>
+      <button class="btn btn-danger" onclick="closeModal()">Cancelar</button>
+    </div>
+  </div>
+</div>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+import {
+  getAuth,
+  createUserWithEmailAndPassword,
+  signInWithEmailAndPassword,
+  signOut,
+  onAuthStateChanged
+} from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+import {
+  getFirestore,
+  doc,
+  getDoc,
+  setDoc,
+  serverTimestamp
+} from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyBSB2g2we_41D9bpRw_2W0pQe2RPzIJbSI",
+  authDomain: "mi-emprendimiento-b7a86.firebaseapp.com",
+  projectId: "mi-emprendimiento-b7a86",
+  storageBucket: "mi-emprendimiento-b7a86.firebasestorage.app",
+  messagingSenderId: "584232027127",
+  appId: "1:584232027127:web:d7e4be851a1e48c7afa4f2",
+  measurementId: "G-YEL66MVC6K"
+};
+
+const configOk = Object.values(firebaseConfig).every(v => typeof v === 'string' && v && !v.startsWith('PEGA_AQUI'));
+
+let app = null;
+let auth = null;
+let db = null;
+let currentUser = null;
+let ventas = [], entregas = [], gastos = [], stock = [];
+let modalProdId = null;
+
+if (configOk) {
+  app = initializeApp(firebaseConfig);
+  auth = getAuth(app);
+  db = getFirestore(app);
+
+  onAuthStateChanged(auth, async (user) => {
+    if (user) {
+      await enterAppForUser(user);
+    } else {
+      currentUser = null;
+      ventas = [];
+      entregas = [];
+      gastos = [];
+      stock = [];
+      showLoginScreen();
+    }
+  });
+} else {
+  showLoginErr('Falta configurar Firebase en el código antes de usar el login.');
+}
+
+function defaultData() {
+  return { ventas: [], entregas: [], gastos: [], stock: [] };
+}
+
+function userDocRef(uid) {
+  return doc(db, 'users', uid);
+}
+
+async function loadUserData(uid) {
+  const snap = await getDoc(userDocRef(uid));
+  if (!snap.exists()) return defaultData();
+  const data = snap.data();
+  return {
+    ventas: Array.isArray(data.ventas) ? data.ventas : [],
+    entregas: Array.isArray(data.entregas) ? data.entregas : [],
+    gastos: Array.isArray(data.gastos) ? data.gastos : [],
+    stock: Array.isArray(data.stock) ? data.stock : []
+  };
+}
+
+async function saveUserData() {
+  if (!currentUser || !db) return;
+  await setDoc(userDocRef(currentUser.uid), {
+    profile: {
+      nombre: currentUser.nombre,
+      email: currentUser.email
+    },
+    ventas,
+    entregas,
+    gastos,
+    stock,
+    updatedAt: serverTimestamp()
+  }, { merge: true });
+}
+
+async function ensureUserProfile(user, nombreOpcional = '') {
+  const ref = userDocRef(user.uid);
+  const snap = await getDoc(ref);
+  if (!snap.exists()) {
+    await setDoc(ref, {
+      profile: {
+        nombre: nombreOpcional || user.displayName || user.email?.split('@')[0] || 'Usuario',
+        email: user.email || ''
+      },
+      ...defaultData(),
+      createdAt: serverTimestamp(),
+      updatedAt: serverTimestamp()
+    });
+  }
+}
+
+async function enterAppForUser(user) {
+  await ensureUserProfile(user);
+  const snap = await getDoc(userDocRef(user.uid));
+  const profile = snap.exists() ? (snap.data().profile || {}) : {};
+  currentUser = {
+    uid: user.uid,
+    email: user.email || '',
+    nombre: profile.nombre || user.displayName || user.email?.split('@')[0] || 'Usuario'
+  };
+  const d = await loadUserData(user.uid);
+  ventas = d.ventas;
+  entregas = d.entregas;
+  gastos = d.gastos;
+  stock = d.stock;
+  document.getElementById('loginScreen').style.display = 'none';
+  document.getElementById('appScreen').style.display = 'block';
+  document.getElementById('headerUser').textContent = currentUser.nombre;
+  setDefaultDates();
+  updateHeader();
+  showTab('resumen', document.querySelector('.tab'));
+}
+
+function showLoginScreen() {
+  document.getElementById('loginScreen').style.display = 'flex';
+  document.getElementById('appScreen').style.display = 'none';
+  document.getElementById('lPass').value = '';
+}
+
+function switchLoginTab(t, btn) {
+  document.querySelectorAll('.ltab').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById('formLogin').style.display = t === 'login' ? 'flex' : 'none';
+  document.getElementById('formRegister').style.display = t === 'register' ? 'flex' : 'none';
+  hideLoginMsg();
+}
+function showLoginErr(m) {
+  const e = document.getElementById('loginErr');
+  e.textContent = m;
+  e.style.display = 'block';
+  document.getElementById('loginOk').style.display = 'none';
+}
+function showLoginOk(m) {
+  const e = document.getElementById('loginOk');
+  e.textContent = m;
+  e.style.display = 'block';
+  document.getElementById('loginErr').style.display = 'none';
+}
+function hideLoginMsg() {
+  document.getElementById('loginErr').style.display = 'none';
+  document.getElementById('loginOk').style.display = 'none';
+}
+
+async function doLogin() {
+  if (!configOk) return showLoginErr('Primero debes configurar Firebase.');
+  const email = document.getElementById('lEmail').value.trim().toLowerCase();
+  const pass = document.getElementById('lPass').value;
+  if (!email || !pass) return showLoginErr('Ingresa tu correo y contraseña.');
+  try {
+    hideLoginMsg();
+    await signInWithEmailAndPassword(auth, email, pass);
+  } catch (error) {
+    const map = {
+      'auth/invalid-email': 'El correo no tiene un formato válido.',
+      'auth/invalid-credential': 'Correo o contraseña incorrectos.',
+      'auth/user-not-found': 'No existe una cuenta con ese correo.',
+      'auth/wrong-password': 'Contraseña incorrecta.',
+      'auth/too-many-requests': 'Demasiados intentos. Intenta más tarde.'
+    };
+    showLoginErr(map[error.code] || 'No se pudo iniciar sesión.');
+  }
+}
+
+async function doRegister() {
+  if (!configOk) return showLoginErr('Primero debes configurar Firebase.');
+  const nombre = document.getElementById('rNombre').value.trim();
+  const email = document.getElementById('rEmail').value.trim().toLowerCase();
+  const pass = document.getElementById('rPass').value;
+  const pass2 = document.getElementById('rPass2').value;
+  if (!nombre || !email || !pass || !pass2) return showLoginErr('Completa todos los campos.');
+  if (pass.length < 6) return showLoginErr('La contraseña debe tener al menos 6 caracteres.');
+  if (pass !== pass2) return showLoginErr('Las contraseñas no coinciden.');
+
+  try {
+    hideLoginMsg();
+    const cred = await createUserWithEmailAndPassword(auth, email, pass);
+    await setDoc(userDocRef(cred.user.uid), {
+      profile: { nombre, email },
+      ...defaultData(),
+      createdAt: serverTimestamp(),
+      updatedAt: serverTimestamp()
+    }, { merge: true });
+    showLoginOk('✅ Cuenta creada correctamente. Ya puedes usarla en cualquier dispositivo.');
+    ['rNombre', 'rEmail', 'rPass', 'rPass2'].forEach(id => document.getElementById(id).value = '');
+  } catch (error) {
+    const map = {
+      'auth/email-already-in-use': 'Ya existe una cuenta con ese correo.',
+      'auth/invalid-email': 'El correo no tiene un formato válido.',
+      'auth/weak-password': 'La contraseña es demasiado débil.'
+    };
+    showLoginErr(map[error.code] || 'No se pudo crear la cuenta.');
+  }
+}
+
+async function doLogout() {
+  if (!auth) return;
+  await signOut(auth);
+}
+
+function fmt(n) { return '$' + Number(n || 0).toLocaleString('es-CL', { minimumFractionDigits: 0 }); }
+function fmtDate(d) {
+  if (!d) return '—';
+  const [y, m, dd] = d.split('-');
+  const meses = ['Ene', 'Feb', 'Mar', 'Abr', 'May', 'Jun', 'Jul', 'Ago', 'Sep', 'Oct', 'Nov', 'Dic'];
+  return `${parseInt(dd)} ${meses[parseInt(m) - 1]} ${y}`;
+}
+function todayStr() { return new Date().toISOString().split('T')[0]; }
+function showMsg(id, txt, tipo) {
+  const el = document.getElementById(id);
+  el.className = 'msg ' + tipo;
+  el.textContent = txt;
+  setTimeout(() => { el.className = 'msg'; el.textContent = ''; }, 3500);
+}
+function estadoBadge(e) {
+  const map = { pagado: ['badge-green', 'Pagado'], pendiente: ['badge-yellow', 'Pendiente'], parcial: ['badge-blue', 'Parcial'] };
+  const [cls, lbl] = map[e] || ['badge-gray', e];
+  return `<span class="badge ${cls}">${lbl}</span>`;
+}
+function setDefaultDates() {
+  ['vFecha', 'eFecha', 'gFecha'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el && !el.value) el.value = todayStr();
+  });
+}
+
+function showTab(t, btn) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(b => b.classList.remove('active'));
+  document.getElementById('sec-' + t).classList.add('active');
+  if (btn) btn.classList.add('active');
+  const renders = { resumen: renderResumen, ventas: renderVentas, agenda: renderEntregas, gastos: renderGastos, stock: renderStock, clientes: renderClientes };
+  if (renders[t]) renders[t]();
+}
+
+async function save() {
+  try {
+    await saveUserData();
+  } catch (error) {
+    console.error(error);
+  }
+}
+
+function guardarVenta() {
+  const c = document.getElementById('vCliente').value.trim();
+  const p = document.getElementById('vProducto').value.trim();
+  const m = parseFloat(document.getElementById('vMonto').value);
+  const f = document.getElementById('vFecha').value;
+  if (!c || !p || !m || !f) { showMsg('msgVenta', 'Completa todos los campos obligatorios.', 'err'); return; }
+  ventas.unshift({ id: Date.now(), cliente: c, producto: p, monto: m, fecha: f, estado: document.getElementById('vEstado').value, metodo: document.getElementById('vMetodo').value, notas: document.getElementById('vNotas').value });
+  save();
+  ['vCliente', 'vProducto', 'vMonto', 'vNotas'].forEach(id => document.getElementById(id).value = '');
+  document.getElementById('vFecha').value = todayStr();
+  showMsg('msgVenta', '✅ Venta guardada correctamente.', 'ok');
+  renderVentas(); renderClientes(); updateHeader();
+}
+function eliminarVenta(id) {
+  if (!confirm('¿Eliminar esta venta?')) return;
+  ventas = ventas.filter(v => v.id !== id); save(); renderVentas(); renderClientes(); updateHeader();
+}
+function renderVentas() {
+  const tb = document.getElementById('tablaVentas');
+  const em = document.getElementById('emptyVentas');
+  if (!ventas.length) { tb.innerHTML = ''; em.style.display = 'block'; return; }
+  em.style.display = 'none';
+  tb.innerHTML = ventas.map(v => `<tr>
+    <td>${fmtDate(v.fecha)}</td><td>${v.cliente}</td><td>${v.producto}</td>
+    <td style="font-weight:600;color:var(--sage)">${fmt(v.monto)}</td>
+    <td>${estadoBadge(v.estado)}</td>
+    <td style="text-transform:capitalize">${v.metodo}</td>
+    <td><button class="btn btn-danger" onclick="eliminarVenta(${v.id})">Eliminar</button></td>
+  </tr>`).join('');
+}
+
+function guardarEntrega() {
+  const c = document.getElementById('eCliente').value.trim();
+  const p = document.getElementById('eProducto').value.trim();
+  const f = document.getElementById('eFecha').value;
+  if (!c || !p || !f) { showMsg('msgPedido', 'Completa al menos cliente, producto y fecha.', 'err'); return; }
+  entregas.push({
+    id: Date.now(), cliente: c, producto: p, fecha: f,
+    hora: document.getElementById('eHora').value,
+    direccion: document.getElementById('eDireccion').value,
+    notas: document.getElementById('eNotas').value,
+    telefono: document.getElementById('eTelefono').value,
+    email: document.getElementById('eEmail').value,
+    sexo: document.getElementById('eSexo').value,
+    edad: document.getElementById('eEdad').value,
+    ciudad: document.getElementById('eCiudad').value,
+    canal: document.getElementById('eCanal').value,
+    frecuencia: document.getElementById('eFrecuencia').value,
+    montoAsoc: parseFloat(document.getElementById('eMontoAsoc').value) || 0,
+    estado: 'pendiente'
+  });
+  entregas.sort((a, b) => a.fecha.localeCompare(b.fecha));
+  save();
+  ['eCliente', 'eProducto', 'eHora', 'eDireccion', 'eNotas', 'eTelefono', 'eEmail', 'eCiudad', 'eMontoAsoc'].forEach(id => document.getElementById(id).value = '');
+  ['eSexo', 'eEdad', 'eCanal'].forEach(id => document.getElementById(id).value = '');
+  document.getElementById('eFrecuencia').value = 'primera_vez';
+  document.getElementById('eFecha').value = todayStr();
+  showMsg('msgPedido', '✅ Pedido agendado correctamente.', 'ok');
+  renderEntregas(); renderClientes(); updateHeader();
+}
+function marcarEntregada(id) {
+  const e = entregas.find(x => x.id === id);
+  if (e) { e.estado = e.estado === 'entregado' ? 'pendiente' : 'entregado'; save(); renderEntregas(); renderClientes(); updateHeader(); }
+}
+function eliminarEntrega(id) {
+  if (!confirm('¿Eliminar este pedido?')) return;
+  entregas = entregas.filter(e => e.id !== id); save(); renderEntregas(); renderClientes(); updateHeader();
+}
+function renderEntregas() {
+  const cont = document.getElementById('listaEntregas');
+  if (!entregas.length) { cont.innerHTML = '<div class="empty"><div class="icon">📦</div><p>No hay pedidos agendados.</p></div>'; return; }
+  const meses = ['Ene', 'Feb', 'Mar', 'Abr', 'May', 'Jun', 'Jul', 'Ago', 'Sep', 'Oct', 'Nov', 'Dic'];
+  const canalL = { instagram: 'Instagram', facebook: 'Facebook', tiktok: 'TikTok', whatsapp: 'WhatsApp', referido: 'Referido', tienda_fisica: 'Tienda física', feria: 'Feria', otro: 'Otro' };
+  cont.innerHTML = entregas.map(e => {
+    const [y, m, d] = e.fecha.split('-');
+    const done = e.estado === 'entregado';
+    return `<div class="agenda-item" style="${done ? 'opacity:0.45' : ''}">
+      <div class="agenda-date">
+        <div class="day">${parseInt(d)}</div>
+        <div class="mon">${meses[parseInt(m) - 1]}</div>
+      </div>
+      <div class="agenda-info">
+        <h4>${e.cliente} — ${e.producto} ${done ? '<span class="badge badge-green">Pedido completado</span>' : ''}</h4>
+        <p>${e.hora ? e.hora + ' hs · ' : ''}${e.direccion || 'Sin dirección especificada'}</p>
+        ${e.telefono || e.email ? `<p>📞 ${e.telefono || '—'}${e.email ? ' · ✉️ ' + e.email : ''}</p>` : ''}
+        ${e.ciudad || e.canal ? `<p>${e.ciudad ? '📍 ' + e.ciudad : ''}${e.canal ? ' · Llegó por ' + canalL[e.canal] : ''}</p>` : ''}
+        ${e.notas ? `<p style="font-style:italic;margin-top:2px;color:var(--ink-soft)">${e.notas}</p>` : ''}
+      </div>
+      <div class="agenda-actions">
+        <button class="btn btn-success" style="font-size:.77rem;padding:6px 10px" onclick="marcarEntregada(${e.id})">${done ? '↩ Reabrir' : '✓ Completar'}</button>
+        <button class="btn btn-danger" onclick="eliminarEntrega(${e.id})">Eliminar</button>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function guardarGasto() {
+  const d = document.getElementById('gDesc').value.trim();
+  const m = parseFloat(document.getElementById('gMonto').value);
+  const f = document.getElementById('gFecha').value;
+  if (!d || !m || !f) { showMsg('msgGasto', 'Completa descripción, monto y fecha.', 'err'); return; }
+  gastos.unshift({ id: Date.now(), descripcion: d, monto: m, fecha: f, categoria: document.getElementById('gCategoria').value, notas: document.getElementById('gNotas').value });
+  save();
+  ['gDesc', 'gMonto', 'gNotas'].forEach(id => document.getElementById(id).value = '');
+  document.getElementById('gFecha').value = todayStr();
+  showMsg('msgGasto', '✅ Gasto registrado.', 'ok');
+  renderGastos(); updateHeader();
+}
+function eliminarGasto(id) {
+  if (!confirm('¿Eliminar este gasto?')) return;
+  gastos = gastos.filter(g => g.id !== id); save(); renderGastos(); updateHeader();
+}
+function renderGastos() {
+  const tb = document.getElementById('tablaGastos');
+  const em = document.getElementById('emptyGastos');
+  if (!gastos.length) { tb.innerHTML = ''; em.style.display = 'block'; return; }
+  em.style.display = 'none';
+  const catL = { materia_prima: 'Materia prima', embalaje: 'Embalaje', transporte: 'Transporte', publicidad: 'Publicidad', herramientas: 'Herramientas', servicios: 'Servicios', otro: 'Otro' };
+  tb.innerHTML = gastos.map(g => `<tr>
+    <td>${fmtDate(g.fecha)}</td><td>${g.descripcion}</td>
+    <td>${catL[g.categoria] || g.categoria}</td>
+    <td style="font-weight:600;color:var(--rose)">${fmt(g.monto)}</td>
+    <td><button class="btn btn-danger" onclick="eliminarGasto(${g.id})">Eliminar</button></td>
+  </tr>`).join('');
+}
+
+function guardarProducto() {
+  const n = document.getElementById('sNombre').value.trim();
+  const c = document.getElementById('sCodigo').value.trim();
+  if (!n) { showMsg('msgStock', 'El nombre del producto es obligatorio.', 'err'); return; }
+  if (c && stock.find(p => p.codigo === c)) { showMsg('msgStock', 'Ya existe un producto con ese código de barras.', 'err'); return; }
+  stock.push({
+    id: Date.now(), nombre: n, codigo: c,
+    categoria: document.getElementById('sCategoria').value,
+    precioVenta: parseFloat(document.getElementById('sPrecioVenta').value) || 0,
+    costo: parseFloat(document.getElementById('sCosto').value) || 0,
+    stockActual: parseInt(document.getElementById('sStock').value) || 0,
+    stockMin: parseInt(document.getElementById('sStockMin').value) || 5,
+    unidad: document.getElementById('sUnidad').value,
+    descripcion: document.getElementById('sDesc').value
+  });
+  save();
+  ['sNombre', 'sCodigo', 'sCategoria', 'sPrecioVenta', 'sCosto', 'sStock', 'sStockMin', 'sDesc'].forEach(id => document.getElementById(id).value = '');
+  document.getElementById('sUnidad').value = 'unidad';
+  showMsg('msgStock', '✅ Producto agregado al inventario.', 'ok');
+  renderStock(); updateHeader();
+}
+function eliminarProducto(id) {
+  if (!confirm('¿Eliminar este producto del inventario?')) return;
+  stock = stock.filter(p => p.id !== id); save(); renderStock(); updateHeader();
+}
+function abrirModalStock(id) {
+  const p = stock.find(x => x.id === id); if (!p) return;
+  modalProdId = id;
+  document.getElementById('modalProdNombre').textContent = p.nombre;
+  document.getElementById('modalStockActual').value = p.stockActual;
+  document.getElementById('modalCantidad').value = '';
+  document.getElementById('modalOp').value = 'sumar';
+  document.getElementById('modalStock').classList.add('open');
+}
+function closeModal() { document.getElementById('modalStock').classList.remove('open'); }
+function aplicarAjusteStock() {
+  const p = stock.find(x => x.id === modalProdId); if (!p) return;
+  const cant = parseInt(document.getElementById('modalCantidad').value) || 0;
+  const op = document.getElementById('modalOp').value;
+  if (op === 'sumar') p.stockActual += cant;
+  else if (op === 'restar') p.stockActual = Math.max(0, p.stockActual - cant);
+  else p.stockActual = cant;
+  save(); renderStock(); updateHeader(); closeModal();
+}
+function stockBadge(p) {
+  if (p.stockActual === 0) return '<span class="badge badge-red">Sin stock</span>';
+  if (p.stockActual <= p.stockMin) return '<span class="badge badge-yellow">Stock bajo</span>';
+  return '<span class="badge badge-green">Disponible</span>';
+}
+function procesarScan() {
+  const codigo = document.getElementById('scanInput').value.trim();
+  const res = document.getElementById('scanResult');
+  if (!codigo) {
+    res.className = 'scanner-result notfound';
+    res.innerHTML = '<span style="color:#f5a0a0">Escribe o escanea un código primero.</span>';
+    res.style.display = 'block';
+    return;
+  }
+  const prod = stock.find(p => p.codigo === codigo);
+  if (!prod) {
+    res.className = 'scanner-result notfound';
+    res.innerHTML = `<span style="color:#f5a0a0">❌ Código <strong>${codigo}</strong> no encontrado en el inventario. Agrega el producto primero.</span>`;
+  } else {
+    prod.stockActual += 1; save(); renderStock(); updateHeader();
+    res.className = 'scanner-result found';
+    res.innerHTML = `<span style="color:#a0d4a4">✅ <strong>${prod.nombre}</strong> — Nuevo stock: <strong>${prod.stockActual} ${prod.unidad}</strong></span>`;
+  }
+  res.style.display = 'block';
+  document.getElementById('scanInput').value = '';
+  setTimeout(() => document.getElementById('scanInput').focus(), 100);
+}
+function renderStock() {
+  const tb = document.getElementById('tablaStock');
+  const em = document.getElementById('emptyStock');
+  if (!stock.length) { tb.innerHTML = ''; em.style.display = 'block'; return; }
+  em.style.display = 'none';
+  tb.innerHTML = stock.map(p => {
+    const cls = p.stockActual === 0 ? 'stock-zero' : p.stockActual <= p.stockMin ? 'stock-low' : 'stock-ok';
+    const margen = p.costo > 0 && p.precioVenta > 0 ? Math.round(((p.precioVenta - p.costo) / p.precioVenta) * 100) + '%' : '—';
+    return `<tr>
+      <td>${p.nombre}${p.descripcion ? `<br><span style="font-size:.74rem;color:var(--ink-muted);font-weight:400">${p.descripcion.slice(0, 50)}${p.descripcion.length > 50 ? '...' : ''}</span>` : ''}</td>
+      <td style="font-family:monospace;font-size:.78rem;color:var(--ink-muted)">${p.codigo || '—'}</td>
+      <td>${p.categoria || '—'}</td>
+      <td class="${cls}">${p.stockActual} <span style="font-size:.75rem;font-weight:400">${p.unidad}</span></td>
+      <td style="color:var(--ink-muted)">${p.stockMin}</td>
+      <td style="font-weight:600">${fmt(p.precioVenta)}</td>
+      <td style="color:var(--rose)">${fmt(p.costo)}</td>
+      <td style="font-weight:600;color:var(--sage)">${margen}</td>
+      <td>${stockBadge(p)}</td>
+      <td>
+        <button class="btn btn-success" style="font-size:.74rem;padding:5px 9px;margin-right:4px" onclick="abrirModalStock(${p.id})">Ajustar</button>
+        <button class="btn btn-danger" onclick="eliminarProducto(${p.id})">Eliminar</button>
+      </td>
+    </tr>`;
+  }).join('');
+}
+
+
+function normalizeText(value) {
+  return String(value || '')
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .trim()
+    .toLowerCase();
+}
+
+function getCustomerKey(record) {
+  const email = normalizeText(record.email);
+  const telefono = normalizeText(record.telefono).replace(/\s+/g, '');
+  const nombre = normalizeText(record.nombre || record.cliente);
+  if (email) return 'email:' + email;
+  if (telefono && telefono !== '—') return 'tel:' + telefono;
+  return 'nombre:' + nombre;
+}
+
+function buildClienteMap() {
+  const map = {};
+
+  function ensureCustomer(base = {}) {
+    const key = getCustomerKey(base);
+    if (!map[key]) {
+      map[key] = {
+        nombre: base.nombre || base.cliente || 'Cliente',
+        telefono: base.telefono || '—',
+        email: base.email || '—',
+        ciudad: base.ciudad || '—',
+        sexo: base.sexo || '—',
+        edad: base.edad || '—',
+        canal: base.canal || '—',
+        frecuencia: base.frecuencia || '—',
+        totalCompras: 0,
+        numPedidos: 0,
+        numVentas: 0,
+        totalPedidos: 0,
+        totalVentas: 0,
+        ultimaActividad: base.fecha || ''
+      };
+    } else {
+      const c = map[key];
+      if ((c.telefono === '—' || !c.telefono) && base.telefono) c.telefono = base.telefono;
+      if ((c.email === '—' || !c.email) && base.email) c.email = base.email;
+      if ((c.ciudad === '—' || !c.ciudad) && base.ciudad) c.ciudad = base.ciudad;
+      if ((c.sexo === '—' || !c.sexo) && base.sexo) c.sexo = base.sexo;
+      if ((c.edad === '—' || !c.edad) && base.edad) c.edad = base.edad;
+      if ((c.canal === '—' || !c.canal) && base.canal) c.canal = base.canal;
+      if ((c.frecuencia === '—' || !c.frecuencia) && base.frecuencia) c.frecuencia = base.frecuencia;
+      if (base.nombre && (!c.nombre || c.nombre === 'Cliente')) c.nombre = base.nombre;
+      if (base.fecha && (!c.ultimaActividad || base.fecha > c.ultimaActividad)) c.ultimaActividad = base.fecha;
+    }
+    return map[key];
+  }
+
+  entregas.forEach(e => {
+    const c = ensureCustomer({
+      nombre: e.cliente,
+      telefono: e.telefono,
+      email: e.email,
+      ciudad: e.ciudad,
+      sexo: e.sexo,
+      edad: e.edad,
+      canal: e.canal,
+      frecuencia: e.frecuencia,
+      fecha: e.fecha
+    });
+    c.numPedidos += 1;
+    c.totalPedidos += e.montoAsoc || 0;
+    c.totalCompras += e.montoAsoc || 0;
+  });
+
+  ventas.forEach(v => {
+    const c = ensureCustomer({
+      nombre: v.cliente,
+      fecha: v.fecha
+    });
+    c.numVentas += 1;
+    c.totalVentas += v.monto || 0;
+    c.totalCompras += v.monto || 0;
+  });
+
+  return Object.values(map).sort((a, b) => {
+    if (b.totalCompras !== a.totalCompras) return b.totalCompras - a.totalCompras;
+    return (b.ultimaActividad || '').localeCompare(a.ultimaActividad || '');
+  });
+}
+
+function renderClientes() {
+  const clientes = buildClienteMap();
+  const em = document.getElementById('emptyClientes');
+  const tb = document.getElementById('tablaClientes');
+  const canalCount = {}, sexoCount = {}, edadCount = {}, canalL = { instagram: 'Instagram', facebook: 'Facebook', tiktok: 'TikTok', whatsapp: 'WhatsApp', referido: 'Referido', tienda_fisica: 'Tienda física', feria: 'Feria', otro: 'Otro' };
+  const sexoL = { femenino: 'Femenino', masculino: 'Masculino', no_binario: 'No binario', prefiero_no_decir: 'N/D', '—': '—' };
+  const edadL = { menor_18: '< 18', '18_25': '18-25', '26_35': '26-35', '36_45': '36-45', '46_55': '46-55', mayor_55: '> 55', '—': '—' };
+
+  entregas.forEach(e => {
+    if (e.canal) canalCount[e.canal] = (canalCount[e.canal] || 0) + 1;
+    if (e.sexo) sexoCount[e.sexo] = (sexoCount[e.sexo] || 0) + 1;
+    if (e.edad) edadCount[e.edad] = (edadCount[e.edad] || 0) + 1;
+  });
+
+  const topCanal = Object.entries(canalCount).sort((a, b) => b[1] - a[1])[0];
+  const topSexo = Object.entries(sexoCount).sort((a, b) => b[1] - a[1])[0];
+  const topEdad = Object.entries(edadCount).sort((a, b) => b[1] - a[1])[0];
+  const totalVentasClientes = clientes.reduce((s, c) => s + c.totalVentas, 0);
+
+  document.getElementById('segStats').innerHTML = `
+    <div class="summary-grid">
+      <div class="sum-card blue"><small>Clientes únicos</small><strong>${clientes.length}</strong></div>
+      <div class="sum-card"><small>Pedidos totales</small><strong>${entregas.length}</strong></div>
+      <div class="sum-card green"><small>Ventas asociadas</small><strong>${fmt(totalVentasClientes)}</strong></div>
+      <div class="sum-card gold"><small>Canal principal</small><strong>${topCanal ? (canalL[topCanal[0]] || topCanal[0]) : '—'}</strong></div>
+      <div class="sum-card"><small>Perfil frecuente</small><strong>${topSexo ? (sexoL[topSexo[0]] || topSexo[0]) : '—'}</strong></div>
+      <div class="sum-card red"><small>Rango de edad frec.</small><strong>${topEdad ? (edadL[topEdad[0]] || topEdad[0]) : '—'}</strong></div>
+    </div>
+    <div style="font-family:'Playfair Display',serif;font-size:.95rem;margin:12px 0 10px">🏆 Top clientes por compras totales</div>
+    <div class="top-clientes">
+      ${!clientes.length ? '<div class="empty" style="padding:20px"><p>Aún no hay clientes con compras registradas.</p></div>' :
+        clientes.slice(0, 6).map((c, i) => `
+          <div class="top-cliente-item">
+            <div style="display:flex;align-items:center;gap:12px">
+              <span style="font-family:'Playfair Display',serif;font-size:1.1rem;color:var(--clay);width:22px;text-align:center">${i + 1}</span>
+              <div>
+                <div style="font-weight:600;font-size:.88rem">${c.nombre}</div>
+                <div style="font-size:.76rem;color:var(--ink-muted)">
+                  ${c.telefono !== '—' ? c.telefono : c.email}
+                  · ${c.numPedidos} pedido${c.numPedidos !== 1 ? 's' : ''}
+                  · ${c.numVentas} venta${c.numVentas !== 1 ? 's' : ''}
+                  ${c.canal && c.canal !== '—' ? ' · ' + (canalL[c.canal] || c.canal) : ''}
+                </div>
+              </div>
+            </div>
+            <strong style="color:var(--sage)">${fmt(c.totalCompras)}</strong>
+          </div>`).join('')}
+    </div>`;
+
+  if (!clientes.length) { tb.innerHTML = ''; em.style.display = 'block'; return; }
+  em.style.display = 'none';
+  tb.innerHTML = clientes.map(c => `<tr>
+    <td>${c.nombre}</td>
+    <td>${c.telefono}</td>
+    <td style="font-size:.8rem">${c.email}</td>
+    <td>${c.ciudad}</td>
+    <td>${sexoL[c.sexo] || c.sexo}</td>
+    <td>${edadL[c.edad] || c.edad}</td>
+    <td>${canalL[c.canal] || c.canal}</td>
+    <td style="text-transform:capitalize">${String(c.frecuencia).replaceAll('_', ' ')}</td>
+    <td style="font-weight:600;color:var(--sage)">${fmt(c.totalCompras)}</td>
+  </tr>`).join('');
+}
+
+function renderResumen() {
+  const totalV = ventas.reduce((s, v) => s + v.monto, 0);
+  const totalG = gastos.reduce((s, g) => s + g.monto, 0);
+  document.getElementById('rIngresos').textContent = fmt(totalV);
+  document.getElementById('rGastos').textContent = fmt(totalG);
+  document.getElementById('rGanancia').textContent = fmt(totalV - totalG);
+  document.getElementById('rCantVentas').textContent = ventas.length;
+  document.getElementById('rPedPend').textContent = entregas.filter(e => e.estado !== 'entregado').length;
+  document.getElementById('rStock').textContent = stock.length;
+  const rv = document.getElementById('resumenVentas');
+  rv.innerHTML = !ventas.length ? '<div class="empty" style="padding:20px"><p>Sin ventas aún.</p></div>' :
+    '<div class="table-wrap"><table><thead><tr><th>Fecha</th><th>Cliente</th><th>Producto</th><th>Monto</th><th>Estado</th></tr></thead><tbody>' +
+    ventas.slice(0, 5).map(v => `<tr><td>${fmtDate(v.fecha)}</td><td>${v.cliente}</td><td>${v.producto}</td><td style="font-weight:600;color:var(--sage)">${fmt(v.monto)}</td><td>${estadoBadge(v.estado)}</td></tr>`).join('') +
+    '</tbody></table></div>';
+  const meses = ['Ene', 'Feb', 'Mar', 'Abr', 'May', 'Jun', 'Jul', 'Ago', 'Sep', 'Oct', 'Nov', 'Dic'];
+  const prox = entregas.filter(e => e.estado !== 'entregado').slice(0, 4);
+  document.getElementById('resumenPedidos').innerHTML = !prox.length ? '<div class="empty" style="padding:20px"><p>No hay pedidos pendientes.</p></div>' :
+    prox.map(e => {
+      const [y, m, d] = e.fecha.split('-');
+      return `<div class="agenda-item">
+        <div class="agenda-date"><div class="day">${parseInt(d)}</div><div class="mon">${meses[parseInt(m) - 1]}</div></div>
+        <div class="agenda-info"><h4>${e.cliente} — ${e.producto}</h4><p>${e.hora ? e.hora + ' hs · ' : ''}${e.direccion || 'Sin dirección'}</p></div>
+      </div>`;
+    }).join('');
+}
+function updateHeader() {
+  const mes = new Date().toISOString().slice(0, 7);
+  document.getElementById('hVentas').textContent = fmt(ventas.filter(v => v.fecha.startsWith(mes)).reduce((s, v) => s + v.monto, 0));
+  document.getElementById('hPedidos').textContent = entregas.filter(e => e.estado !== 'entregado').length;
+}
+
+function toCSV(h, r) { return [h.join(','), ...r.map(row => row.map(c => `"${String(c || '').replace(/"/g, '""')}"`).join(','))].join('\n'); }
+function downloadCSV(content, filename) {
+  const blob = new Blob(['\uFEFF' + content], { type: 'text/csv;charset=utf-8;' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a'); a.href = url; a.download = filename; a.click();
+}
+function exportarVentas() { downloadCSV(toCSV(['Fecha', 'Cliente', 'Producto', 'Monto', 'Estado', 'Método', 'Notas'], ventas.map(v => [fmtDate(v.fecha), v.cliente, v.producto, v.monto, v.estado, v.metodo, v.notas])), 'ventas.csv'); }
+function exportarGastos() { downloadCSV(toCSV(['Fecha', 'Descripción', 'Categoría', 'Monto', 'Notas'], gastos.map(g => [fmtDate(g.fecha), g.descripcion, g.categoria, g.monto, g.notas])), 'gastos.csv'); }
+function exportarEntregas() { downloadCSV(toCSV(['Fecha', 'Cliente', 'Producto', 'Dirección', 'Hora', 'Teléfono', 'Email', 'Sexo', 'Edad', 'Ciudad', 'Canal', 'Frecuencia', 'Monto', 'Estado', 'Notas'], entregas.map(e => [fmtDate(e.fecha), e.cliente, e.producto, e.direccion, e.hora, e.telefono, e.email, e.sexo, e.edad, e.ciudad, e.canal, e.frecuencia, e.montoAsoc, e.estado, e.notas])), 'pedidos.csv'); }
+function exportarStock() { downloadCSV(toCSV(['Nombre', 'Código', 'Categoría', 'Stock', 'Stock Mín', 'P.Venta', 'Costo', 'Unidad', 'Descripción'], stock.map(p => [p.nombre, p.codigo, p.categoria, p.stockActual, p.stockMin, p.precioVenta, p.costo, p.unidad, p.descripcion])), 'stock.csv'); }
+function exportarClientes() {
+  const c = buildClienteMap();
+  downloadCSV(toCSV(['Cliente', 'Teléfono', 'Email', 'Ciudad', 'Sexo', 'Edad', 'Canal', 'Frecuencia', 'Total Compras', 'Num Pedidos'], c.map(x => [x.nombre, x.telefono, x.email, x.ciudad, x.sexo, x.edad, x.canal, x.frecuencia, x.totalCompras, x.numPedidos])), 'clientes.csv');
+}
+function exportarTodo() {
+  const totalV = ventas.reduce((s, v) => s + v.monto, 0), totalG = gastos.reduce((s, g) => s + g.monto, 0);
+  let csv = 'VENTAS\n' + toCSV(['Fecha', 'Cliente', 'Producto', 'Monto', 'Estado'], ventas.map(v => [fmtDate(v.fecha), v.cliente, v.producto, v.monto, v.estado]));
+  csv += '\n\nGASTOS\n' + toCSV(['Fecha', 'Descripción', 'Categoría', 'Monto'], gastos.map(g => [fmtDate(g.fecha), g.descripcion, g.categoria, g.monto]));
+  csv += `\n\nRESUMEN\nIngresos totales,${totalV}\nGastos totales,${totalG}\nGanancia neta,${totalV - totalG}`;
+  downloadCSV(csv, 'resumen-emprendimiento.csv');
+}
+
+Object.assign(window, {
+  switchLoginTab,
+  doLogin,
+  doRegister,
+  doLogout,
+  showTab,
+  guardarVenta,
+  eliminarVenta,
+  guardarEntrega,
+  marcarEntregada,
+  eliminarEntrega,
+  guardarGasto,
+  eliminarGasto,
+  guardarProducto,
+  eliminarProducto,
+  abrirModalStock,
+  closeModal,
+  aplicarAjusteStock,
+  procesarScan,
+  exportarVentas,
+  exportarGastos,
+  exportarEntregas,
+  exportarStock,
+  exportarClientes,
+  exportarTodo
+});
+
+setDefaultDates();
+</script>
+
+</body>
+</html>
